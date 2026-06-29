@@ -1,0 +1,6 @@
+{
+  "name": "Al Huda IT Portal",
+  "description": "An integrated administrative and academic management portal for the IT Department at Al Huda University College, featuring document workflows, student registration, and staff services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

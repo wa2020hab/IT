@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Portal configurations and branding",
+      "type": "object",
+      "properties": {
+        "portalTitle": { "type": "string" },
+        "deptName": { "type": "string" },
+        "deanName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "isActiveRegistration": { "type": "boolean" },
+        "themeColor": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "bannerOpacity": { "type": "integer" }
+      },
+      "required": ["portalTitle", "deptName", "deanName", "academicYear", "isActiveRegistration", "themeColor"]
+    },
+    "IncomingDocument": {
+      "title": "IncomingDocument",
+      "description": "Record of a registered incoming official letter",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookNo": { "type": "string" },
+        "sender": { "type": "string" },
+        "receivedDate": { "type": "string" },
+        "subject": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "description": { "type": "string" },
+        "filePath": { "type": "string" },
+        "year": { "type": "string" }
+      },
+      "required": ["id", "bookNo", "sender", "receivedDate", "subject", "status", "priority"]
+    },
+    "OutgoingDocument": {
+      "title": "OutgoingDocument",
+      "description": "Record of a registered outgoing official letter",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookNo": { "type": "string" },
+        "recipient": { "type": "string" },
+        "sentDate": { "type": "string" },
+        "subject": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "filePath": { "type": "string" },
+        "year": { "type": "string" }
+      },
+      "required": ["id", "bookNo", "recipient", "sentDate", "subject", "status"]
+    },
+    "StudentRegistration": {
+      "title": "StudentRegistration",
+      "description": "Admissions registration records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "examRollNo": { "type": "string" },
+        "gpa": { "type": "number" },
+        "branch": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "shift": { "type": "string" },
+        "status": { "type": "string" },
+        "registrationDate": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "name", "examRollNo", "gpa", "branch", "email", "phone", "shift", "status", "registrationDate"]
+    },
+    "AccreditationStandard": {
+      "title": "AccreditationStandard",
+      "description": "Self-assessment evaluation metrics for quality control",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "title": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "weight": { "type": "number" },
+        "progress": { "type": "number" },
+        "status": { "type": "string" },
+        "requirements": { "type": "array" },
+        "evidenceFiles": { "type": "array" }
+      },
+      "required": ["id", "title", "titleAr", "weight", "progress", "status", "requirements", "evidenceFiles"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Academic and support faculty details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "specialty": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "scientificRank": { "type": "string" },
+        "publicationsCount": { "type": "integer" },
+        "hireDate": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "title", "specialty", "email", "phone", "scientificRank", "publicationsCount", "hireDate"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official campus broadcasts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "date", "category"]
+    },
+    "SystemNotification": {
+      "title": "SystemNotification",
+      "description": "Informational updates, warnings, and alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "date", "isRead", "type"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Service helpdesk requests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "role": { "type": "string" },
+        "type": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "requesterName", "role", "type", "subject", "description", "date", "status"]
+    },
+    "Supervisor": {
+      "title": "Supervisor",
+      "description": "System operator credentials and permissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string" },
+        "permissions": { "type": "object" },
+        "addedDate": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "status", "permissions", "addedDate"]
+    },
+    "CustomService": {
+      "title": "CustomService",
+      "description": "Academic and administration custom portal services",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "link": { "type": "string" },
+        "target": { "type": "string" },
+        "iconType": { "type": "string" },
+        "iconUrl": { "type": "string" },
+        "aiSvg": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "target", "iconType"]
+    },
+    "AccreditationElement": {
+      "title": "AccreditationElement",
+      "description": "Self-assessment accreditation structure elements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "sequenceAr": { "type": "string" },
+        "sequenceNum": { "type": "number" },
+        "indicators": { "type": "array" },
+        "evidences": { "type": "array" }
+      },
+      "required": ["id", "title", "sequenceAr", "sequenceNum", "indicators", "evidences"]
+    }
+  },
+  "firestore": {
+    "settings": {
+      "schema": "SiteSettings",
+      "description": "Collection containing the global settings document"
+    },
+    "incoming": {
+      "schema": "IncomingDocument",
+      "description": "Collection of incoming books"
+    },
+    "outgoing": {
+      "schema": "OutgoingDocument",
+      "description": "Collection of outgoing books"
+    },
+    "students": {
+      "schema": "StudentRegistration",
+      "description": "Collection of student registrations"
+    },
+    "standards": {
+      "schema": "AccreditationStandard",
+      "description": "Collection of accreditation standards"
+    },
+    "staff": {
+      "schema": "StaffMember",
+      "description": "Collection of staff members"
+    },
+    "announcements": {
+      "schema": "Announcement",
+      "description": "Collection of announcements"
+    },
+    "notifications": {
+      "schema": "SystemNotification",
+      "description": "Collection of notifications"
+    },
+    "tickets": {
+      "schema": "SupportTicket",
+      "description": "Collection of support tickets"
+    },
+    "supervisors": {
+      "schema": "Supervisor",
+      "description": "Collection of administrators or supervisors"
+    },
+    "custom_services": {
+      "schema": "CustomService",
+      "description": "Collection of user-added portal custom academic services"
+    },
+    "accreditation_elements": {
+      "schema": "AccreditationElement",
+      "description": "Collection of institutional quality/accreditation criteria"
+    }
+  }
+}
